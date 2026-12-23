@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RealDash CAN channel description for the Wangan '94 cluster.
+     Engine data: ECUMaster EMU Black CAN stream, base id 0x600 (same scaling as RealDash's published EMU Black file).
+     Body data:   one frame, 0x700, from a small CAN input bridge that reads the car's 12 V switch inputs.
+     Input ids:   https://realdash.net/manuals/targetid.php -->
+<RealDashCAN version="2">
+  <frames>
+    <frame id="0x600">
+      <value targetId="37" offset="0" length="2"></value>                                            <!-- RPM -->
+      <value targetId="42" offset="2" length="1" conversion="V/2"></value>                           <!-- throttle % -->
+      <value targetId="27" offset="3" length="1" units="C" signed="true"></value>                    <!-- intake air -->
+      <value targetId="31" offset="4" length="2"></value>                                            <!-- MAP kPa; RealDash derives boost from it -->
+    </frame>
+    <frame id="0x602">
+      <value targetId="64" offset="0" length="2" units="km/h"></value>                               <!-- vehicle speed -->
+      <value targetId="151" offset="4" length="1" units="bar" conversion="V*0.0625"></value>         <!-- oil pressure -->
+      <value targetId="14" offset="6" length="2" units="C" signed="true"></value>                    <!-- coolant -->
+    </frame>
+    <frame id="0x603">
+      <value targetId="0" offset="2" length="1" conversion="V*0.0078125*14.7"></value>               <!-- lambda shown as AFR -->
+    </frame>
+    <!-- 0x700 must come before 0x604 so that ID159 is current when the gear is worked out -->
+    <frame id="0x700" timeout="2000">
+      <value targetId="160" offset="0" length="1" units="bit" conversion="V"></value>                <!-- left turn -->
+      <value targetId="161" offset="0" length="1" units="bit" conversion="V>>1"></value>             <!-- right turn -->
+      <value targetId="157" offset="0" length="1" units="bit" conversion="V>>2"></value>             <!-- high beam -->
+      <value targetId="186" offset="0" length="1" units="bit" conversion="V>>3"></value>             <!-- panel lights: night background -->
+      <value targetId="164" offset="0" length="1" units="bit" conversion="V>>4"></value>             <!-- parking brake -->
+      <value targetId="162" offset="0" length="1" units="bit" conversion="V>>5"></value>             <!-- door ajar -->
+      <value targetId="168" offset="0" length="1" units="bit" conversion="V>>6"></value>             <!-- seat belt (165 is the horn) -->
+      <value targetId="272" offset="0" length="1" units="bit" conversion="V>>7"></value>             <!-- SRS -->
+      <value targetId="159" offset="1" length="1" units="bit" conversion="V"></value>                <!-- reverse switch -->
+      <value targetId="273" offset="1" length="1" units="bit" conversion="V>>1"></value>             <!-- ABS -->
+      <value targetId="65" offset="1" length="1" units="bit" conversion="V>>2"></value>              <!-- check engine -->
+      <value targetId="170" offset="2" length="1"></value>                                           <!-- fuel % -->
+      <value targetId="180" offset="3" length="1"></value>                                           <!-- oil level % -->
+      <value targetId="93" offset="4" length="1"></value>                                            <!-- ethanol %, on Dummy 01 -->
+    </frame>
+    <frame id="0x604">
+      <value targetId="200" offset="0" length="1" conversion="V*(1-ID159)-ID159"></value>            <!-- EMU gear, or -1 (R) from the reverse switch -->
+      <value targetId="12" offset="2" length="2" conversion="V*0.027"></value>                       <!-- battery -->
+    </frame>
+  </frames>
+</RealDashCAN>
