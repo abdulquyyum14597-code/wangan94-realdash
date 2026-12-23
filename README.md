@@ -13,7 +13,7 @@ To see it running, clone or download the repo and open `web/index.html` in a bro
 | Folder | Contents |
 |---|---|
 | `assets/backgrounds` | Day and night faces, 1920x720 |
-| `assets/needles` | Five needles on square transparent canvases with the pivot at the exact centre, plus hub caps. `realdash_strip` has narrow versions for RealDash's needle gauge |
+| `assets/needles` | Five needles on square transparent canvases with the pivot at the exact centre, plus hub caps. |
 | `assets/telltales` | 15 warning lights, each as an ON and OFF transparent PNG |
 | `assets/shift_light` | 9 shift segments, ON and OFF, lighting from 6000 to 7700 rpm |
 | `assets/gear` | R, N and 1 to 5 for the gear window, day and night |

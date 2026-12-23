@@ -267,12 +267,6 @@ def shift_box(i):
     return x0, y0, int(max(p[0] for p in pts)) + 17 - x0, int(max(p[1] for p in pts)) + 17 - y0
 
 
-def strip_box(length, canvas):
-    """x, y, w, h of the needle strip: 24 px wide each side, from the glow above the tip to 24 px behind the pivot."""
-    c = canvas // 2
-    return c - 24, c - length - 20, 48, length + 20 + 24
-
-
 def icon(name, c):
     """48 x 48 line icons drawn for this project."""
     s = f'fill="none" stroke="{c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"'

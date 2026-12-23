@@ -5,7 +5,7 @@ from build_rd import LCD_FIELDS, D7, D14
 ROOT = HERE.parent; WEB = ROOT / 'web'
 WEB.mkdir(exist_ok=True)
 if (WEB / 'assets').exists(): shutil.rmtree(WEB / 'assets')
-shutil.copytree(ROOT / 'assets', WEB / 'assets', ignore=shutil.ignore_patterns('realdash_strip', 'gear', 'manifest.json'))
+shutil.copytree(ROOT / 'assets', WEB / 'assets', ignore=shutil.ignore_patterns('gear', 'manifest.json'))
 (WEB / 'fonts').mkdir(exist_ok=True)
 for f in (D7, D14): shutil.copy(HERE / 'fonts' / f'{f}.ttf', WEB / 'fonts')
 shutil.copy(HERE / 'web.html', WEB / 'index.html')

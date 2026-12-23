@@ -35,9 +35,6 @@ def jobs():
     for n, g in DIALS.items():
         s, b = needle(g['needle'], {'tach': 10, 'speed': 8, 'boost': 8}.get(n, 6))
         J.append((A / 'needles' / f'needle_{n}.png', s, s, b))
-        # RealDash's needle gauge takes a narrow strip and rotates it itself; same artwork, cropped around the pivot axis
-        x, y, w, h = strip_box(g['needle'], s)
-        J.append((A / 'needles' / 'realdash_strip' / f'needle_{n}.png', w, h, f'<g transform="translate({-x} {-y})">{b}</g>'))
     for n, r in (('hub_large', 30), ('hub_medium', 23), ('hub_small', 15)):
         s, b = hub(r)
         J.append((A / 'needles' / f'{n}.png', s, s, b))

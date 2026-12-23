@@ -59,15 +59,14 @@ def build():
         f_, gs, cmap, upm = font(face)
         w = sum(gs[cmap[ord(c)]].width for c in ghost) * size / upm
         x0 = x - w if anchor == 'e' else x - w / 2
-        G.append(rd.text(f'LCD {n}', f'{face}.ttf', rect(x0, y + h / 2 - size / 2 + 1, w, size), size, '2a1602ff', sample,
+        G.append(rd.text(f'LCD {n}', f'{face}.ttf', rect(x0, y + h / 2 - size / 2 + 1, w, size), size, '02162aff', sample, **(RIGHT if anchor == 'e' else {}),
                          input=inp, decimals=dec, digits=dig, vmin=a, vmax=b, **NEVER))
     for n, (inp, a, b) in NEEDLES.items():
         g = DIALS[n]
-        L = g['needle']
-        x, y, w, h = strip_box(L, needle(L)[0])
+        half = needle(g['needle'])[0] / 2 / rd.NEEDLE_SCALE
         st, sw = math.radians(g['a0'] % 360), math.radians(g['a1'] - g['a0'])
-        G.append(rd.needle(f'Needle {n}', img(A / f'needles/realdash_strip/needle_{n}.png', f'needle_{n}.png'),
-                           rect(g['cx'] - L, g['cy'] - L, 2 * L, 2 * L), st, sw, NEEDLE_SHAPE, input=inp, vmin=a, vmax=b, value=a, **NEVER))
+        G.append(rd.needle(f'Needle {n}', img(A / f'needles/needle_{n}.png'),
+                           rect(g['cx'] - half, g['cy'] - half, 2 * half, 2 * half), st, sw, NEEDLE_SHAPE, input=inp, vmin=a, vmax=b, value=a, **NEVER))
     for n, g in DIALS.items():
         hub_, r = {'tach': ('hub_large', 40), 'speed': ('hub_medium', 33), 'boost': ('hub_medium', 33)}.get(n, ('hub_small', 25))
         G.append(rd.image(f'Hub {n}', img(A / f'needles/{hub_}.png'), rect(g['cx'] - r, g['cy'] - r, 2 * r, 2 * r)))
@@ -77,6 +76,7 @@ def build():
 
 
 NEVER = dict(warn_hi=BIG, crit_hi=BIG, warn_lo=-BIG, crit_lo=-BIG)
+RIGHT = dict(alignh=0x40000, alignv=0x40000)
 NEEDLE_SHAPE = (1, 1, 1, 1, 1, .15, .07, 1)
 
 

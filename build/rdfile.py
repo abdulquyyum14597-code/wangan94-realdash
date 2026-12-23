@@ -28,6 +28,9 @@ IMAGE, NEEDLE, TEXT = '0500bd0c', '0100bd0c', '0200bd0c'
 W6 = 'ffffffff' * 6
 
 
+NEEDLE_SCALE = .8
+
+
 def base(**kw):
     unknown = set(kw) - {n for _, n, _ in SPEC}
     assert not unknown, unknown
@@ -42,15 +45,15 @@ def refs(name=''):   # normal / warning / critical texture
     return u(1) + s(name) * 3 + f(.05) + f(.05) + u(0)
 
 
-def tail(kind, tex='', font='', state_cols=W6, needle=None, shadow='0000008c'):
-    o = colours(state_cols) + colours() + colours(shadow * 6) + u(1) + u(0)
+def tail(kind, tex='', font='', state_cols=W6, needle=None, shadow='0000008c', text_cols=W6):
+    o = colours(state_cols) + colours(text_cols) + colours(shadow * 6) + u(1) + u(0)
     o += u(1) + s(font) * 3 + colours() + refs(tex) + colours() + refs()
     o += u(1) + u(0) + u(5) * 3 + u(-1) * 3 + u(0) * 3
     if kind != 'needle':
         return o + u(0)
     n = needle
     o += u(5) + colours() + refs(n['tex']) + colours() + colours()
-    o += f(.8) + u(0) + f(.03) + f(.05) + u(5) + u(6) + f(n['start']) + f(n['sweep']) + u(0) * 4 + u(10)
+    o += f(NEEDLE_SCALE) + u(0) + f(.03) + f(.05) + u(5) + u(6) + f(n['start']) + f(n['sweep']) + u(0) * 4 + u(10)
     o += b''.join(map(f, n['shape'])) + u(0) * 2 + u(3) + b''.join(map(u, n.get('ticks', (0, 0, 10, 1)))) + u(0)
     return o + colours() * 3 + refs() + colours() + refs() + u(0)
 
@@ -66,13 +69,15 @@ def image(name, tex, rect, normal='ffffffff', **kw):
 
 
 def text(name, font, rect, size, colour, sample, **kw):
-    kw = dict(alignh=256, alignv=256) | kw
+    """colour is hex BBGGRRAA, the order RealDash stores it in."""
+    kw = dict(alignh=256, alignv=256, q4=1, q5=0) | kw
     return base(marker=TEXT, name=name, font=font, text=sample, t_normal=sample, t_warn=sample, t_crit=sample, fontsize=size,
-                col=colour, tcol=colour, smooth=1, c6=1, c7=1, q4=1, q5=0, **_place(rect), **kw
-                ) + tail('text', font=font, state_cols=colour * 6)
+                tcol=colour, smooth=1, c6=1, c7=1, **_place(rect), **kw
+                ) + tail('text', font=font, text_cols=colour * 6)
 
 
 def needle(name, tex, rect, start, sweep, shape, **kw):
+    """RealDash turns the image about its exact centre and draws it NEEDLE_SCALE times the height of rect."""
     return base(marker=NEEDLE, name=name, flags='00006004', q4=0, q5=1, e4='04030201', **_place(rect), **kw
                 ) + tail('needle', needle=dict(tex=tex, start=start, sweep=sweep, shape=shape))
 
