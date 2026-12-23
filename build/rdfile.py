@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 # type field default;  u=int32  c=raw 4 bytes as hex  f=float32  s=length-prefixed UTF-16LE
-_SPEC = """c marker 0500bd0c;s name ;f _a 2;u _b 0;s tex ;u _c 17;f l 0;f t 0;f r 1;f b 1;f pl 0;f pt 0;f pr 1;f pb 1;
+_SPEC = """c marker 0500bd0c;s name ;c gauge_ver 02000040;u _b 0;s tex ;u _c 17;f l 0;f t 0;f r 1;f b 1;f pl 0;f pt 0;f pr 1;f pb 1;
 f _d 0;f _e 0;f _f 1;f _g 1;f _h .03;f _i .05;u _j 0;f opacity 1;u _k 0;u _l 9;c col ffffffff;u _m 0;u _n 0;
 c _o ffffffff;c _p ffffffff;c _q ffffffff;c _r ffffffff;c _s 00000077;u _t 0;s fmt $#V2#$;s font ;s text ;u _u 4;c tcol ffffffff;
 c shadow 0000008c;u alignh 0;u alignv 0;u _v 19;f _w 0;f _x 0;f _y 1;f _z 1;f fontsize 0;f a0 0;f a1 1;f a2 0;f a3 0;f a4 1;f a5 1;
