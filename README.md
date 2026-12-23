@@ -32,7 +32,7 @@ To see it running, clone or download the repo and open `web/index.html` in a bro
 
 ## Status
 
-`Wangan94.rd` has not been opened in the RealDash app yet, so treat it as untested. Needle size and LCD text alignment may need adjusting there.
+`Wangan94.rd` has been tested in the RealDash app and works.
 
 RealDash does not document the `.rd` format. `build/rdfile.py` is based on published sample dashboards: it reproduces eight of their gauges byte for byte, and `build/build_rd.py` reads the finished file back to check its structure. The CAN mapping passes the simulator's `--check`. The SVG and PSD have not been opened in Illustrator or Photoshop.
 
