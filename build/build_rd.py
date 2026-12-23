@@ -25,9 +25,9 @@ TELLTALE_INPUT = {   # name: (input, thresholds)
     'low_fuel': (170, dict(lo(12), vmin=0, vmax=100)),
 }
 NEEDLES = {'tach': (37, 0, 9000), 'speed': (64, 0, 180 * MPH), 'boost': (84, -15, 30), 'temp': (14, 50, 130), 'fuel': (170, 0, 100)}
-DRIVEN = dict(gear=(ID['gear'], 0, 0, -1, 5), afr=(ID['afr'], 1, 0, 0, 30), eth=(ID['ethanol'], 0, 0, 0, 100),
-              odo=(ID['odo'], 0, 6, 0, 999999), trip=(ID['trip'], 1, 0, 0, 9999), boost=(ID['boost_psi'], 1, 0, -15, 40),
-              oil=(ID['oil_press'], 0, 0, 0, 10))
+DRIVEN = dict(gear=(ID['gear'], 0, -1, 5), afr=(ID['afr'], 1, 0, 30), eth=(ID['ethanol'], 0, 0, 100),   # input, decimals, min, max
+              odo=(ID['odo'], 0, 0, 999999), trip=(ID['trip'], 1, 0, 9999), boost=(ID['boost_psi'], 1, -15, 40),
+              oil=(ID['oil_press'], 0, 0, 10))
 
 
 def rect(x, y, w, h):
@@ -54,13 +54,13 @@ def build():
         G.append(rd.image(f'{n} off', img(A / f'telltales/{n}_off.png'), r))
         G.append(rd.image(f'{n} on', img(A / f'telltales/{n}_on.png'), r, 'ffffff00', input=inp, **th))
     for n, (win, sample, x, size, face, anchor, ghost) in LCD_FIELDS.items():
-        inp, dec, dig, a, b = DRIVEN[n]
+        inp, dec, a, b = DRIVEN[n]
         _, y, _, h = LCD[win]
         f_, gs, cmap, upm = font(face)
         w = sum(gs[cmap[ord(c)]].width for c in ghost) * size / upm
         x0 = x - w if anchor == 'e' else x - w / 2
         G.append(rd.text(f'LCD {n}', f'{face}.ttf', rect(x0, y + h / 2 - size / 2 + 1, w, size), size, '02162aff', sample, **(RIGHT if anchor == 'e' else {}),
-                         input=inp, decimals=dec, digits=dig, vmin=a, vmax=b, **NEVER))
+                         input=inp, decimals=dec, vmin=a, vmax=b, **NEVER))
     for n, (inp, a, b) in NEEDLES.items():
         g = DIALS[n]
         half = needle(g['needle'])[0] / 2 / rd.NEEDLE_SCALE

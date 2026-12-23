@@ -15,7 +15,7 @@ c shadow 0000008c;u alignh 0;u alignv 0;u _v 19;f _w 0;f _x 0;f _y 1;f _z 1;f fo
 f a6 0;f a7 0;f a8 1;f a9 1;f b0 0;f b1 0;f b2 1;f b3 1;u b4 9;u b5 6;u b6 0;u b7 0;s t_normal ;s t_warn ;s t_crit ;u b8 0;u b9 16;
 f crit_lo 0;f crit_hi 0;f warn_lo 0;f warn_hi 0;f vmin 0;f vmax 0;f value 0;f smooth .2;f c0 .05;u c1 0;u c2 0;u c3 0;f c4 2;u c5 0;
 f c6 .2;f c7 .2;u c8 14;c flags 00004000;u d0 0;u d1 0;u d2 0;u d3 0;u q4 4;u q5 1;u d4 0;u d5 0;u d6 0;u d7 -1;u d8 0;u d9 0;u e0 0;u e1 4;
-u input -1;u e2 0;u e3 0;c e4 defcfdfe;u e5 1;u e6 0;u e7 0;u e8 0;u e9 0;u f0 0;u decimals 0;u digits 0"""
+u input -1;u decimals 0;u e3 0;c e4 defcfdfe;u e5 1;u e6 0;u e7 0;u e8 0;u e9 0;u f0 0;u f1 0;u f2 0"""
 SPEC = []
 for _it in _SPEC.replace('\n', '').split(';'):
     _k, _n, _d = _it.split(' ', 2)
